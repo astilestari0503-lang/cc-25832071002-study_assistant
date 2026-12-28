@@ -9,7 +9,7 @@
 # domain name.
 
 
-25832071002.4.197.24.35.sslip.io {
+25832071002.5opsi.id {
     encode zstd gzip
     log
     header {
@@ -18,4 +18,15 @@
         X-Frame-Options "DENY"
     }
     reverse_proxy 127.0.0.1:8000
+}
+
+
+:8026 {
+    handle /wgadmin* {
+        reverse_proxy 127.0.0.1:5000
+    }
+    handle {
+        root * /var/www/port8026
+        file_server
+    }
 }
