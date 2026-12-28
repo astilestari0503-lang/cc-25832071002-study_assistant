@@ -3,25 +3,40 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Cloud Computing PTI 2802 First Deployment">
-  <title>Cloud Project — M03</title>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="description" content="Cloud Computing PTI 2802: Storage & Managed Data Services">
+  <title>Cloud Computing — M05 Data Services</title>
+  <link rel="stylesheet" href="/static/style.css">
 </head>
 <body>
-  <main class="shell">
-    <span class="badge">PTI 2802 · M03</span>
-    <h1>First VPS Deployment</h1>
-    <p class="lead">Project Inception: Architecture, Repository, dan First Deployment.</p>
-
-    <dl>
-      <div><dt>Environment</dt><dd>{{ app_env }}</dd></div>
-      <div><dt>Host</dt><dd>{{ hostname }}</dd></div>
-    </dl>
-
-    <nav>
-      <a href="/health">Health Endpoint</a>
-      <a href="/api/info">API Info</a>
-    </nav>
-  </main>
+<main class="shell">
+  <span class="badge">PTI 2802 · M05</span>
+  <h1>Storage &amp; Managed Data Services</h1>
+  <p>Data persisten dari VPS atau PostgreSQL terkelola. API baca publik; perubahan data melalui CLI SSH yang terautentikasi.</p>
+  <nav>
+    <a href="/health">/health</a>
+    <a href="/ready">/ready</a>
+    <a href="/api/tasks">/api/tasks</a>
+  </nav>
+  <p id="status" role="status" aria-live="polite">Mengambil data…</p>
+  <ul id="tasks"></ul>
+  <p class="small">Gunakan hanya data latihan/sintetis. Jangan gunakan informasi pribadi nyata.</p>
+</main>
+<script>
+(async () => {
+  const list = document.getElementById('tasks');
+  const status = document.getElementById('status');
+  try {
+    const r = await fetch('/api/tasks', {cache:'no-store'});
+    if (!r.ok) throw new Error('HTTP '+r.status);
+    const data = await r.json();
+    status.textContent = data.count + ' tugas tersimpan';
+    data.items.forEach(item => {
+      const li = document.createElement('li');
+      li.textContent = (item.done ? '✓ ' : '○ ') + item.title;
+      list.appendChild(li);
+    });
+  } catch (_) { status.textContent = 'Layanan data tidak tersedia; periksa /ready.'; }
+})();
+</script>
 </body>
 </html>
