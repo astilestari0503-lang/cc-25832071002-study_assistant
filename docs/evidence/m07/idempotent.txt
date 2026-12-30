@@ -1,0 +1,13 @@
+azurerm_resource_group.lab: Refreshing state... [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab]
+azurerm_network_security_group.lab: Refreshing state... [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-m07]
+azurerm_virtual_network.lab: Refreshing state... [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/virtualNetworks/vnet-m07]
+azurerm_public_ip.lab: Refreshing state... [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/publicIPAddresses/pip-m07]
+azurerm_subnet.lab: Refreshing state... [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/virtualNetworks/vnet-m07/subnets/snet-web]
+azurerm_network_interface.lab: Refreshing state... [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/networkInterfaces/nic-m07]
+azurerm_network_interface_security_group_association.lab: Refreshing state... [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/networkInterfaces/nic-m07|/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-m07]
+azurerm_linux_virtual_machine.lab: Refreshing state... [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Compute/virtualMachines/vm-m07]
+
+No changes. Your infrastructure matches the configuration.
+
+Terraform has compared your real infrastructure against your configuration
+and found no differences, so no changes are needed.

@@ -1,0 +1,18 @@
+#cloud-config
+package_update: true
+packages:
+  - docker.io
+  - docker-compose-v2
+  - caddy
+  - git
+write_files:
+  - path: /root/Caddyfile.lab
+    content: |
+      :80 {
+          respond "Lab M07 OK"
+      }
+runcmd:
+  - cp /root/Caddyfile.lab /etc/caddy/Caddyfile
+  - systemctl enable --now docker caddy
+  - systemctl reload caddy
+  - usermod -aG docker azureuserasti

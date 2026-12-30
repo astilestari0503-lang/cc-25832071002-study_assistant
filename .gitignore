@@ -12,3 +12,13 @@ backups/
 *.log
 .DS_Store
 Thumbs.db
+
+infra/.terraform/
+infra/*.tfstate*
+infra/*.tfplan
+infra/*.tfvars
+
+infra/.terraform/
+infra/*.tfstate*
+infra/*.tfplan
+infra/*.tfvars
