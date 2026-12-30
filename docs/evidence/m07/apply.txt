@@ -1,0 +1,28 @@
+azurerm_resource_group.lab: Creating...
+azurerm_resource_group.lab: Still creating... [00m10s elapsed]
+azurerm_resource_group.lab: Still creating... [00m20s elapsed]
+azurerm_resource_group.lab: Creation complete after 25s [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab]
+azurerm_virtual_network.lab: Creating...
+azurerm_network_security_group.lab: Creating...
+azurerm_public_ip.lab: Creating...
+azurerm_network_security_group.lab: Creation complete after 2s [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-m07]
+azurerm_public_ip.lab: Creation complete after 2s [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/publicIPAddresses/pip-m07]
+azurerm_virtual_network.lab: Creation complete after 4s [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/virtualNetworks/vnet-m07]
+azurerm_subnet.lab: Creating...
+azurerm_subnet.lab: Creation complete after 4s [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/virtualNetworks/vnet-m07/subnets/snet-web]
+azurerm_network_interface.lab: Creating...
+azurerm_network_interface.lab: Creation complete after 2s [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/networkInterfaces/nic-m07]
+azurerm_network_interface_security_group_association.lab: Creating...
+azurerm_linux_virtual_machine.lab: Creating...
+azurerm_network_interface_security_group_association.lab: Creation complete after 2s [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/networkInterfaces/nic-m07|/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Network/networkSecurityGroups/nsg-m07]
+azurerm_linux_virtual_machine.lab: Still creating... [00m10s elapsed]
+azurerm_linux_virtual_machine.lab: Still creating... [00m20s elapsed]
+azurerm_linux_virtual_machine.lab: Still creating... [00m30s elapsed]
+azurerm_linux_virtual_machine.lab: Still creating... [00m40s elapsed]
+azurerm_linux_virtual_machine.lab: Creation complete after 50s [id=/subscriptions/<disamarkan>/resourceGroups/rg-m07-lab/providers/Microsoft.Compute/virtualMachines/vm-m07]
+
+Apply complete! Resources: 8 added, 0 changed, 0 destroyed.
+
+Outputs:
+
+public_ip = "20.58.165.65"
