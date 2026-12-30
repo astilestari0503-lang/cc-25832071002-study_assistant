@@ -53,6 +53,24 @@ def initialize_schema():
     metadata.create_all(engine())
 
 
+materials = Table(
+    "materials", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("title", String(150), nullable=False),
+    Column("url", String(500), nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+)
+
+quiz_attempts = Table(
+    "quiz_attempts", metadata,
+    Column("id", Integer, primary_key=True, autoincrement=True),
+    Column("score", Integer, nullable=False),
+    Column("correct", Integer, nullable=False),
+    Column("total", Integer, nullable=False),
+    Column("created_at", DateTime(timezone=True), nullable=False),
+)
+
+
 def health_db() -> bool:
     with engine().connect() as conn:
         conn.execute(text("SELECT 1")).scalar_one()
@@ -85,3 +103,70 @@ def remove_task(task_id: int):
     with engine().begin() as conn:
         result = conn.execute(delete(tasks).where(tasks.c.id == task_id))
     return result.rowcount > 0
+
+
+def list_materials():
+    with engine().connect() as conn:
+        rows = conn.execute(select(materials).order_by(materials.c.id.desc())).mappings().all()
+    return [dict(row) for row in rows]
+
+
+def add_material(title: str, url: str):
+    title = title.strip()
+    url = url.strip()
+    if not title or not url:
+        raise ValueError("Kolom tidak boleh kosong.")
+    if len(title) > 150 or len(url) > 500:
+        raise ValueError("Panjang judul atau tautan melebihi batas.")
+    if not (url.startswith("http://") or url.startswith("https://")):
+        raise ValueError("Tautan harus diawali http:// atau https://.")
+    with engine().begin() as conn:
+        conn.execute(insert(materials).values(
+            title=title, url=url, created_at=datetime.now(timezone.utc)
+        ))
+
+
+def update_material_title(material_id: int, title: str):
+    title = title.strip()
+    if not title:
+        raise ValueError("Kolom tidak boleh kosong.")
+    if len(title) > 150:
+        raise ValueError("Judul maksimal 150 karakter.")
+    with engine().begin() as conn:
+        res = conn.execute(update(materials).where(materials.c.id == material_id).values(title=title))
+    return res.rowcount > 0
+
+
+def remove_material(material_id: int):
+    with engine().begin() as conn:
+        res = conn.execute(delete(materials).where(materials.c.id == material_id))
+    return res.rowcount > 0
+
+
+def add_quiz_attempt(score: int, correct: int, total: int):
+    with engine().begin() as conn:
+        conn.execute(insert(quiz_attempts).values(
+            score=score, correct=correct, total=total, created_at=datetime.now(timezone.utc)
+        ))
+
+
+def list_quiz_attempts(limit: int = 50):
+    with engine().connect() as conn:
+        rows = conn.execute(
+            select(quiz_attempts).order_by(quiz_attempts.c.id.desc()).limit(limit)
+        ).mappings().all()
+    return [dict(row) for row in rows]
+
+
+def dashboard_stats():
+    with engine().connect() as conn:
+        mat_count = conn.execute(select(text("COUNT(*)")).select_from(materials)).scalar_one()
+        attempt_count = conn.execute(select(text("COUNT(*)")).select_from(quiz_attempts)).scalar_one()
+        avg_score = conn.execute(
+            select(text("COALESCE(ROUND(AVG(score)), 0)")).select_from(quiz_attempts)
+        ).scalar_one()
+    return {
+        "materials_count": int(mat_count),
+        "attempts_count": int(attempt_count),
+        "avg_score": int(avg_score),
+    }

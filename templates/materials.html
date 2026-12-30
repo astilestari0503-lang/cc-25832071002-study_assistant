@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}My Materials · Study Assistant{% endblock %}
+{% block content %}
+  <h1>My Materials</h1>
+  <p class="subtitle">Simpan, ubah judul, atau hapus tautan materi kuliah.</p>
+
+  <form class="card" method="post" novalidate>
+    <input type="hidden" name="action" value="add">
+    <input type="text" name="title" placeholder="Judul materi (maks. 150 karakter)" maxlength="150">
+    <input type="url" name="url" placeholder="https://contoh.com/materi" maxlength="500">
+    <button type="submit">Simpan Materi</button>
+  </form>
+
+  {% if materials %}
+    {% for item in materials %}
+      <div class="card">
+        <a class="material-link" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.title }}</a>
+        <form method="post" novalidate>
+          <input type="hidden" name="id" value="{{ item.id }}">
+          <input type="text" name="title" value="{{ item.title }}" maxlength="150">
+          <div class="row-actions">
+            <button type="submit" name="action" value="update" class="secondary">Ubah Judul</button>
+            <button type="submit" name="action" value="delete" class="danger">Hapus</button>
+          </div>
+        </form>
+      </div>
+    {% endfor %}
+  {% else %}
+    <p class="empty">Belum ada materi tersimpan.</p>
+  {% endif %}
+{% endblock %}

@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Learning Progress · Study Assistant{% endblock %}
+{% block content %}
+  <h1>Learning Progress</h1>
+  <p class="subtitle">Riwayat hasil latihan soal Anda yang tersimpan di SQLite.</p>
+
+  <div class="card">
+    {% if attempts %}
+      <table>
+        <thead>
+          <tr>
+            <th>Waktu (UTC)</th>
+            <th>Benar</th>
+            <th>Nilai</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for row in attempts %}
+            <tr>
+              <td>{{ row.created_at.strftime('%Y-%m-%d %H:%M') }}</td>
+              <td>{{ row.correct }} / {{ row.total }}</td>
+              <td><strong>{{ row.score }}</strong></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <p class="empty" style="margin:0;">Belum ada riwayat latihan. Silakan kerjakan soal di <a href="{{ url_for('practice_page') }}">Practice Corner</a>.</p>
+    {% endif %}
+  </div>
+{% endblock %}

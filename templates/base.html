@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}Study Assistant{% endblock %}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="app">
+    <aside>
+      <div class="brand">Study Assistant</div>
+      <div class="me"><span class="avatar">AL</span><span>Asti<br>Lestari</span></div>
+      <nav>
+        <a href="{{ url_for('index') }}" class="{% if request.endpoint == 'index' %}on{% endif %}">Dashboard</a>
+        <a href="{{ url_for('materials_page') }}" class="{% if request.endpoint == 'materials_page' %}on{% endif %}">My Materials</a>
+        <a href="{{ url_for('practice_page') }}" class="{% if request.endpoint == 'practice_page' %}on{% endif %}">Practice Corner</a>
+        <a href="{{ url_for('progress_page') }}" class="{% if request.endpoint == 'progress_page' %}on{% endif %}">Learning Progress</a>
+      </nav>
+    </aside>
+    <main>
+      <header>
+        <h1>{% block heading %}Study Assistant{% endblock %}</h1>
+        <form class="search" action="{{ url_for('materials_page') }}" method="get" role="search">
+          <input type="search" name="q" value="{{ request.args.get('q', '') }}" placeholder="Cari materi, lalu Enter" aria-label="Cari materi">
+        </form>
+      </header>
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for msg in messages %}
+            <p class="card flash" role="status">{{ msg }}</p>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+      <div class="content {% block content_class %}{% endblock %}">
+        <div class="stack">{% block content %}{% endblock %}</div>
+        {% block rail %}{% endblock %}
+      </div>
+    </main>
+  </div>
+</body>
+</html>
